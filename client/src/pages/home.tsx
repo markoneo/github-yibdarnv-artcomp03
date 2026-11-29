@@ -490,7 +490,22 @@ export default function Home() {
 </div>
 <span style={{"fontSize": "13px", "color": "#9AA39F"}}>Sample data</span>
 </div>
-<a href={"https://rangepilot.net"} style={{"alignSelf": "flex-start", "background": "#0B0F0E", "color": "#FFFFFF", "textDecoration": "none", "padding": "14px 24px", "borderRadius": "999px", "fontWeight": "600", "fontSize": "16px", "marginTop": "auto"}}>Visit rangepilot.net</a>
+<div style={{"marginTop": "auto", "display": "flex", "flexDirection": "column", "gap": "20px"}}>
+<div style={{"display": "flex"}}><a href={"https://rangepilot.net"} style={{"background": "#0B0F0E", "color": "#FFFFFF", "textDecoration": "none", "padding": "14px 24px", "borderRadius": "999px", "fontWeight": "600", "fontSize": "16px"}}>Visit rangepilot.net</a></div>
+<div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "borderTop": "1px solid #E3E6E4", "paddingTop": "20px"}}>
+<span style={{"fontSize": "14px", "color": "#4A5350"}}>Get the Range Pilot app</span>
+<div style={{"display": "flex", "flexWrap": "wrap", "gap": "12px"}}>
+<a href="https://apps.apple.com/app/id6834901827" target="_blank" rel="noopener noreferrer" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#000000", "border": "1px solid #A6A6A6", "color": "#FFFFFF", "textDecoration": "none", "padding": "8px 18px 8px 14px", "borderRadius": "10px", "minHeight": "52px", "boxSizing": "border-box"}}>
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="7" y="2" width="12" height="22" rx="3" stroke="#FFFFFF" strokeWidth="1.8" /><path d="M11 20h4" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" /></svg>
+<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "11px", "lineHeight": 1.1, "color": "#FFFFFF"}}>Download on the</span><span style={{"fontSize": "20px", "lineHeight": 1.1, "fontWeight": 600, "letterSpacing": "-0.01em", "color": "#FFFFFF"}}>App Store</span></span>
+</a>
+<span aria-disabled="true" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#3A403E", "border": "1px solid #3A403E", "color": "#FFFFFF", "padding": "8px 18px 8px 14px", "borderRadius": "10px", "minHeight": "52px", "boxSizing": "border-box", "cursor": "default"}}>
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9.5" stroke="#FFFFFF" strokeWidth="1.8" /><path d="M13 7.5V13l3.5 2.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "11px", "lineHeight": 1.1, "color": "#FFFFFF"}}>Coming soon for</span><span style={{"fontSize": "20px", "lineHeight": 1.1, "fontWeight": 600, "letterSpacing": "-0.01em", "color": "#FFFFFF"}}>Android</span></span>
+</span>
+</div>
+</div>
+</div>
 </article>
 </div>
 

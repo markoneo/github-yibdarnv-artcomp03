@@ -396,14 +396,8 @@ export default function Home() {
 <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "borderTop": "1px solid #26302C", "paddingTop": "20px", "marginTop": "6px"}}>
 <span style={{"fontSize": "14px", "color": "#9AA39F"}}>RidePilot Driver app for your drivers</span>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "12px"}}>
-<a href="https://apps.apple.com/app/ridepilot-driver/id6832713985" target="_blank" rel="noopener noreferrer" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#000000", "border": "1px solid #2B3138", "color": "#FFFFFF", "textDecoration": "none", "padding": "12px 24px 12px 18px", "borderRadius": "16px", "minHeight": "64px", "boxSizing": "border-box"}}>
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none"><rect x="7" y="2" width="12" height="22" rx="3" stroke="#FFFFFF" strokeWidth="1.8" /><path d="M11 20h4" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" /></svg>
-<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "13px", "lineHeight": 1.15, "color": "#9AA39F"}}>Download on the</span><span style={{"fontSize": "20px", "lineHeight": 1.15, "fontWeight": 700, "letterSpacing": "-0.01em", "color": "#E8EAED"}}>App Store</span></span>
-</a>
-<a href="https://www.ridepilot.org/app/RidePilot-Driver.apk" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#000000", "border": "1px solid #2B3138", "color": "#FFFFFF", "textDecoration": "none", "padding": "12px 24px 12px 18px", "borderRadius": "16px", "minHeight": "64px", "boxSizing": "border-box"}}>
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none"><path d="M13 4v12M8 11.5l5 5 5-5M5 21.5h16" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "13px", "lineHeight": 1.15, "color": "#9AA39F"}}>Download the</span><span style={{"fontSize": "20px", "lineHeight": 1.15, "fontWeight": 700, "letterSpacing": "-0.01em", "color": "#E8EAED"}}>Android APK</span></span>
-</a>
+<a href="https://apps.apple.com/app/ridepilot-driver/id6832713985" target="_blank" rel="noopener noreferrer" style={{"display": "inline-flex", "borderRadius": "9px", "outline": "1px solid #3A4046", "outlineOffset": "-1px", "textDecoration": "none", "alignSelf": "flex-start"}}><img src="/badges/app-store.png" alt="Download on the App Store" width="203" height="56" loading="lazy" style={{"display": "block", "height": "56px", "width": "auto"}} /></a>
+<a href="https://www.ridepilot.org/app/RidePilot-Driver.apk" style={{"display": "inline-flex", "borderRadius": "9px", "outline": "1px solid #3A4046", "outlineOffset": "-1px", "textDecoration": "none", "alignSelf": "flex-start"}}><img src="/badges/android-apk.png" alt="Download the Android APK" width="176" height="56" loading="lazy" style={{"display": "block", "height": "56px", "width": "auto"}} /></a>
 </div>
 </div>
 </div>
@@ -495,13 +489,10 @@ export default function Home() {
 <div style={{"display": "flex", "flexDirection": "column", "gap": "12px", "borderTop": "1px solid #E3E6E4", "paddingTop": "20px"}}>
 <span style={{"fontSize": "14px", "color": "#4A5350"}}>Get the Range Pilot app</span>
 <div style={{"display": "flex", "flexWrap": "wrap", "gap": "12px"}}>
-<a href="https://apps.apple.com/app/id6834901827" target="_blank" rel="noopener noreferrer" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#000000", "border": "1px solid #2B3138", "color": "#FFFFFF", "textDecoration": "none", "padding": "12px 24px 12px 18px", "borderRadius": "16px", "minHeight": "64px", "boxSizing": "border-box"}}>
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none"><rect x="7" y="2" width="12" height="22" rx="3" stroke="#FFFFFF" strokeWidth="1.8" /><path d="M11 20h4" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" /></svg>
-<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "13px", "lineHeight": 1.15, "color": "#9AA39F"}}>Download on the</span><span style={{"fontSize": "20px", "lineHeight": 1.15, "fontWeight": 700, "letterSpacing": "-0.01em", "color": "#E8EAED"}}>App Store</span></span>
-</a>
-<span aria-disabled="true" style={{"display": "inline-flex", "alignItems": "center", "gap": "12px", "background": "#000000", "border": "1px solid #2B3138", "color": "#FFFFFF", "padding": "12px 24px 12px 18px", "borderRadius": "16px", "minHeight": "64px", "boxSizing": "border-box", "cursor": "default"}}>
-<svg aria-hidden="true" width="30" height="30" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="9.5" stroke="#FFFFFF" strokeWidth="1.8" /><path d="M13 7.5V13l3.5 2.5" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-<span style={{"display": "flex", "flexDirection": "column", "gap": "2px", "textAlign": "left"}}><span style={{"fontSize": "13px", "lineHeight": 1.15, "color": "#9AA39F"}}>Coming soon on</span><span style={{"fontSize": "20px", "lineHeight": 1.15, "fontWeight": 700, "letterSpacing": "-0.01em", "color": "#E8EAED"}}>Google Play</span></span>
+<a href="https://apps.apple.com/app/id6834901827" target="_blank" rel="noopener noreferrer" style={{"display": "inline-flex", "borderRadius": "9px", "outline": "1px solid #3A4046", "outlineOffset": "-1px", "textDecoration": "none", "alignSelf": "flex-start"}}><img src="/badges/app-store.png" alt="Download on the App Store" width="203" height="56" loading="lazy" style={{"display": "block", "height": "56px", "width": "auto"}} /></a>
+<span style={{"display": "inline-flex", "flexDirection": "column", "gap": "6px"}}>
+<span aria-disabled="true" style={{"display": "inline-flex", "borderRadius": "9px", "opacity": 0.45, "cursor": "default"}}><img src="/badges/google-play.png" alt="Google Play" width="201" height="56" loading="lazy" style={{"display": "block", "height": "56px", "width": "auto"}} /></span>
+<span style={{"fontSize": "13px", "fontWeight": 600, "color": "#4A5350"}}>Coming soon</span>
 </span>
 </div>
 </div>

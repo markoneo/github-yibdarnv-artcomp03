@@ -403,3 +403,56 @@ html { scroll-behavior: smooth; }
 .ac-words-in .ac-word { opacity: 1; transform: none; }
 .ac-sword { opacity: 0.16; transition: opacity 0.35s ease-out; }
 .ac-sword.ac-lit { opacity: 1; }
+
+/* RidePilot live map in the RidePilot card (look taken from ridepilot.org) */
+.rpm { position: relative; width: 100%; aspect-ratio: 1250 / 1022; border-radius: 24px; overflow: hidden; background: #060D1E; border: 1px solid rgba(150, 172, 222, 0.26); color: #EDF2FC; font-family: Inter, system-ui, sans-serif; }
+.rpm-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rpm-map .sea { fill: #08193A; }
+.rpm-map .coast { fill: none; stroke: #2B4C8C; opacity: 0.7; }
+.rpm-map .contour { fill: none; stroke: rgba(122, 167, 255, 0.07); }
+.rpm-map .road { fill: none; stroke: #18264A; stroke-linecap: round; }
+.rpm-map .rt { fill: none; stroke: #3F7BFF; stroke-linecap: round; opacity: 0.9; }
+.rpm-map .rtg { fill: none; stroke: #2563EB; stroke-linecap: round; opacity: 0.22; }
+.rpm-map text { font-family: Inter, system-ui, sans-serif; }
+.rpm-map .city text { font-weight: 600; fill: #C6D3EE; }
+.rpm-map .city .sq { fill: #0D1730; stroke: #5C7DC4; }
+.rpm-map .ring { fill: none; stroke: #5CD6FF; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.rpm-map .trail { fill: none; stroke-linecap: round; }
+.rpm-map .lbl rect { fill: #0E1830; stroke: #3A4F82; }
+.rpm-map .lbl text { font-weight: 600; fill: #fff; }
+.rpm-map .otw-line { fill: none; stroke: #7BD957; stroke-linecap: round; }
+.rpm-ui { position: absolute; z-index: 2; }
+.rpm-glass { background: linear-gradient(160deg, rgba(24, 36, 64, 0.9), rgba(10, 16, 30, 0.93)); border: 1px solid rgba(150, 180, 255, 0.26); box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.rpm-drivers { left: 12px; top: 12px; width: 166px; border-radius: 14px; padding: 10px 12px; font-size: 11.5px; line-height: 1.3; }
+.rpm-h { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #EDF2FC; }
+.rpm-h span { font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 600; color: #7BD957; display: flex; align-items: center; gap: 5px; }
+.rpm-h span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7BD957; }
+.rpm-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(150, 172, 222, 0.13); }
+.rpm-row i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.rpm-row b { color: #fff; font-weight: 500; }
+.rpm-row small { margin-left: auto; color: #98A6C2; font-size: 10.5px; }
+.rpm-flight { left: 12px; bottom: 34px; display: flex; gap: 8px; align-items: center; border-radius: 12px; padding: 8px 11px; font-size: 11.5px; font-weight: 600; color: #F5B13D; border-color: rgba(245, 177, 61, 0.5); transform-origin: 0% 100%; }
+.rpm-flight small { display: block; font-weight: 400; font-size: 10.5px; color: #98A6C2; }
+.rpm-otw { right: 12px; bottom: 12px; width: 206px; border-radius: 14px; padding: 12px; font-size: 11.5px; line-height: 1.4; }
+.rpm-k { color: #7BD957; font-weight: 700; font-size: 10.5px; display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.rpm-k::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #7BD957; box-shadow: 0 0 10px #7BD957; }
+.rpm-t { font-family: 'Bricolage Grotesque', Inter, sans-serif; font-weight: 700; font-size: 14px; line-height: 1.2; color: #fff; }
+.rpm-otw p { margin: 5px 0 9px; color: #98A6C2; }
+.rpm-otw p b { color: #fff; font-weight: 600; }
+.rpm-btn { display: inline-flex; font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 8px; background: #2563EB; color: #fff; box-shadow: 0 0 18px rgba(37, 99, 235, 0.8); }
+.rpm-sample { position: absolute; left: 14px; bottom: 10px; z-index: 2; font-size: 11px; color: #8E9BB8; }
+/* 12-second sequence: flight alert, pick-up appears, line draws, suggestion card */
+.rpm-run .rpm-map .ring { animation: rpmRing 2.8s ease-out infinite; }
+.rpm-run .rpm-h span::before { animation: rpmBlink 1.4s infinite; }
+.rpm-run .rpm-flight { animation: rpmFlight 12s ease-out infinite; }
+.rpm-run .rpm-map .otw-pick { animation: rpmPick 12s ease-out infinite; }
+.rpm-run .rpm-map .otw-line { animation: rpmLine 12s ease-in-out infinite; }
+.rpm-run .rpm-otw { animation: rpmCard 12s ease-out infinite; }
+.rpm:not(.rpm-run):not(.rpm-static) .rpm-flight, .rpm:not(.rpm-run):not(.rpm-static) .rpm-otw, .rpm:not(.rpm-run):not(.rpm-static) .rpm-map .otw-pick { opacity: 0; }
+.rpm:not(.rpm-run):not(.rpm-static) .rpm-map .otw-line { stroke-dashoffset: 1; }
+@keyframes rpmRing { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes rpmBlink { 50% { opacity: 0.25; } }
+@keyframes rpmFlight { 0%, 6% { opacity: 0; transform: scale(0.4); } 11%, 84% { opacity: 1; transform: scale(1); } 88%, 100% { opacity: 0; transform: scale(1); } }
+@keyframes rpmPick { 0%, 15% { opacity: 0; } 18%, 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
+@keyframes rpmLine { 0%, 18% { stroke-dashoffset: 1; } 28%, 84% { stroke-dashoffset: 0; } 88%, 100% { stroke-dashoffset: 1; } }
+@keyframes rpmCard { 0%, 24% { opacity: 0; transform: translateY(20px) scale(0.92); } 29%, 84% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: none; } }

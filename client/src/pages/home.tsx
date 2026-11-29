@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import RidePilotLiveMap from "@/components/ridepilot-live-map";
 
 const Spline = lazy(() => import("@splinetool/react-spline"));
 
@@ -401,32 +402,8 @@ export default function Home() {
 </div>
 </div>
 </div>
-<div className="ac-rides-demo" style={{"flex": "1.3 1 420px", "minWidth": "0", "background": "#151C1A", "border": "1px solid #26302C", "borderRadius": "24px", "padding": "20px", "boxSizing": "border-box", "display": "flex", "flexDirection": "column", "gap": "12px"}}>
-<div style={{"display": "flex", "justifyContent": "space-between", "alignItems": "center", "gap": "12px", "padding": "4px 6px 8px"}}>
-<span style={{"fontWeight": "600", "fontSize": "16px"}}>Today's rides</span>
-<span style={{"fontSize": "13px", "color": "#9AA39F"}}>Sample data</span>
-</div>
-<div style={{"background": "#1C2522", "borderRadius": "16px", "padding": "16px 18px", "display": "flex", "flexWrap": "wrap", "alignItems": "center", "justifyContent": "space-between", "gap": "10px 16px"}}>
-<div style={{"display": "flex", "flexDirection": "column", "gap": "3px", "minWidth": "0"}}>
-<span style={{"fontWeight": "600", "fontSize": "16px"}}>Ljubljana Airport → Bled</span>
-<span style={{"fontSize": "14px", "color": "#9AA39F"}}>14:30 · 2 passengers · Driver: Luka</span>
-</div>
-<span style={{"background": "#F4C76B", "color": "#2A1F04", "fontSize": "13px", "fontWeight": "600", "padding": "6px 12px", "borderRadius": "999px"}}>On the way</span>
-</div>
-<div style={{"background": "#1C2522", "borderRadius": "16px", "padding": "16px 18px", "display": "flex", "flexWrap": "wrap", "alignItems": "center", "justifyContent": "space-between", "gap": "10px 16px"}}>
-<div style={{"display": "flex", "flexDirection": "column", "gap": "3px", "minWidth": "0"}}>
-<span style={{"fontWeight": "600", "fontSize": "16px"}}>Zagreb → Ljubljana</span>
-<span style={{"fontSize": "14px", "color": "#9AA39F"}}>16:00 · 4 passengers · Driver: Ana</span>
-</div>
-<span style={{"background": "#7CF2C1", "color": "#06281C", "fontSize": "13px", "fontWeight": "600", "padding": "6px 12px", "borderRadius": "999px"}}>Accepted</span>
-</div>
-<div style={{"background": "#1C2522", "borderRadius": "16px", "padding": "16px 18px", "display": "flex", "flexWrap": "wrap", "alignItems": "center", "justifyContent": "space-between", "gap": "10px 16px"}}>
-<div style={{"display": "flex", "flexDirection": "column", "gap": "3px", "minWidth": "0"}}>
-<span style={{"fontWeight": "600", "fontSize": "16px"}}>Verona → Innsbruck</span>
-<span style={{"fontSize": "14px", "color": "#9AA39F"}}>Tomorrow 09:15 · 3 passengers · Driver not assigned</span>
-</div>
-<span style={{"border": "1px solid #5B6461", "color": "#FFFFFF", "fontSize": "13px", "fontWeight": "600", "padding": "5px 12px", "borderRadius": "999px"}}>New request</span>
-</div>
+<div className="ac-rides-demo" style={{"flex": "1.3 1 420px", "minWidth": "0"}}>
+<RidePilotLiveMap />
 </div>
 </article>
 <div style={{"display": "grid", "gridTemplateColumns": "repeat(auto-fit, minmax(min(440px, 100%), 1fr))", "gap": "24px"}}>

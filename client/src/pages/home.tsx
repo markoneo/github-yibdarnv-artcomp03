@@ -402,7 +402,7 @@ export default function Home() {
 </div>
 </div>
 </div>
-<div className="ac-rides-demo" style={{"flex": "1.3 1 420px", "minWidth": "0"}}>
+<div style={{"flex": "1.3 1 420px", "minWidth": "0"}}>
 <RidePilotLiveMap />
 </div>
 </article>

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* Animated sample live map for the RidePilot card.
    Ported from the "Every driver. Live." section of the ridepilot.org landing page
@@ -36,12 +36,14 @@ const CARS: Car[] = [
   { r: "lz", d: 10, c: A, name: "Ivan H.", fixed: 0.9 },
   { r: "tp", d: 14, c: G, name: "Nina Z.", fixed: 0.8 },
 ];
-const U = 2.1; // stroke and label scale for the card-sized view
-const VIEWBOX = "170 -18 1250 1022";
+// View and stroke/label scale: wide for the desktop card, tall for phones.
+const DESKTOP = { vb: "170 -18 1250 1022", u: 2.1 };
+const PHONE = { vb: "80 120 1390 800", u: 3.3 };
+const PHONE_QUERY = "(max-width: 767px)";
 const NS = "http://www.w3.org/2000/svg";
 
-function mapMarkup(): string {
-  let h = `<path class="sea" d="${COAST} L-1400 1500Z"/><path class="coast" stroke-width="${1.2 * U}" d="${COAST}"/>`;
+function mapMarkup(U: number): string {
+  let h = `<path class="sea" d="${COAST} L1500 2400 L-1400 2400Z"/><path class="coast" stroke-width="${1.2 * U}" d="${COAST}"/>`;
   for (let i = 0; i < 7; i++) {
     const y = -300 + i * 150;
     h += `<path class="contour" stroke-width="${U}" d="M-800 ${y} C-200 ${y - 90} 300 ${y + 70} 800 ${y - 40} S1700 ${y + 60} 2300 ${y - 50}"/>`;
@@ -67,13 +69,22 @@ function mapMarkup(): string {
 export default function RidePilotLiveMap() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const [phone, setPhone] = useState(() => typeof window !== "undefined" && window.matchMedia(PHONE_QUERY).matches);
+
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_QUERY);
+    const onChange = () => setPhone(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   useEffect(() => {
     const wrap = wrapRef.current;
     const svg = svgRef.current;
     if (!wrap || !svg) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    svg.innerHTML = mapMarkup();
+    const U = (phone ? PHONE : DESKTOP).u;
+    svg.innerHTML = mapMarkup(U);
     const g = svg.querySelector(".cars") as SVGGElement;
     const mk = (tag: string) => document.createElementNS(NS, tag);
     const cars = CARS.map((c) => {
@@ -137,7 +148,7 @@ export default function RidePilotLiveMap() {
       // Slow zoom-out while the card scrolls through the window, as on ridepilot.org.
       const r = wrap.getBoundingClientRect();
       const prog = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
-      svg.style.transform = `scale(${(1.12 - 0.12 * prog).toFixed(4)})`;
+      svg.style.transform = phone ? "" : `scale(${(1.12 - 0.12 * prog).toFixed(4)})`;
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
     const io = new IntersectionObserver(
@@ -154,11 +165,11 @@ export default function RidePilotLiveMap() {
       io.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [phone]);
 
   return (
     <div className="rpm" ref={wrapRef}>
-      <svg ref={svgRef} className="rpm-map" viewBox={VIEWBOX} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample live map from RidePilot with drivers moving between Venice, Trieste, Ljubljana and Zagreb" />
+      <svg ref={svgRef} className="rpm-map" viewBox={(phone ? PHONE : DESKTOP).vb} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample live map from RidePilot with drivers moving between Venice, Trieste, Ljubljana and Zagreb" />
       <div className="rpm-ui rpm-glass rpm-drivers" aria-hidden="true">
         <div className="rpm-h">On duty <span>Live</span></div>
         <div className="rpm-row" style={{ color: V }}><i /><b>Luka K.</b><small>On board</small></div>
@@ -167,6 +178,7 @@ export default function RidePilotLiveMap() {
         <div className="rpm-row" style={{ color: A }}><i /><b>Ivan H.</b><small>Dropping off</small></div>
         <div className="rpm-row" style={{ color: G }}><i /><b>Nina Z.</b><small>Free</small></div>
       </div>
+      <div className="rpm-dock">
       <div className="rpm-ui rpm-glass rpm-flight" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 15l18-6-7 11-3-5z M11 15l10-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
         <span>FR 1294 delayed 35 min<small>Pick-up time stays until you change it</small></span>
@@ -176,6 +188,7 @@ export default function RidePilotLiveMap() {
         <div className="rpm-t">Give the 14:20 Zagreb pick-up to Ivan H.</div>
         <p>He drops off <b>nearby at 13:55</b>. No car sent from the office.</p>
         <span className="rpm-btn">Assign Ivan H.</span>
+      </div>
       </div>
       <span className="rpm-sample">Sample data</span>
     </div>

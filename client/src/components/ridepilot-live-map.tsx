@@ -47,8 +47,8 @@ function mapMarkup(): string {
     h += `<path class="contour" stroke-width="${U}" d="M-800 ${y} C-200 ${y - 90} 300 ${y + 70} 800 ${y - 40} S1700 ${y + 60} 2300 ${y - 50}"/>`;
   }
   ["n1", "n2", "n3", "n4"].forEach((k) => (h += `<path class="road" stroke-width="${2 * U}" d="${R[k]}"/>`));
-  ["vt", "tl", "lz", "tp", "trz", "tv"].forEach((k) => {
-    h += `<path class="road" stroke-width="${4 * U}" d="${R[k]}"/><path class="rtg" stroke-width="${9 * U}" d="${R[k]}"/><path class="rt" data-route="${k}" stroke-width="${1.8 * U}" d="${R[k]}"/>`;
+  ["vt", "tl", "lz", "tp", "trz", "tv"].forEach((k, i) => {
+    h += `<path class="road" stroke-width="${4 * U}" d="${R[k]}"/><path class="rtg" pathLength="1" stroke-dasharray="1" style="transition-delay:${i * 0.1}s" stroke-width="${9 * U}" d="${R[k]}"/><path class="rt" data-route="${k}" pathLength="1" stroke-dasharray="1" style="transition-delay:${i * 0.1}s" stroke-width="${1.8 * U}" d="${R[k]}"/>`;
   });
   h += `<path class="otw-line" pathLength="1" stroke-dasharray="1" stroke-width="${2.4 * U}" d="M1320 455 C1300 400 1250 370 1210 392"/>`;
   h += `<g class="otw-pick"><circle cx="1210" cy="392" r="${6 * U}" fill="#7BD957"/><circle class="ring" cx="1210" cy="392" r="${9 * U}" stroke-width="${1.5 * U}" style="stroke:#7BD957"/><text x="${1210 - 10 * U}" y="${392 - 14 * U}" text-anchor="end" font-weight="600" font-size="${12 * U}" fill="#7BD957">14:20 pick-up</text></g>`;
@@ -134,12 +134,17 @@ export default function RidePilotLiveMap() {
     let visible = false;
     const loop = (now: number) => {
       tick(now);
+      // Slow zoom-out while the card scrolls through the window, as on ridepilot.org.
+      const r = wrap.getBoundingClientRect();
+      const prog = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+      svg.style.transform = `scale(${(1.12 - 0.12 * prog).toFixed(4)})`;
       raf = visible ? requestAnimationFrame(loop) : 0;
     };
     const io = new IntersectionObserver(
       (en) => {
         visible = en[0].isIntersecting;
         wrap.classList.toggle("rpm-run", visible);
+        if (visible) wrap.classList.add("rpm-seen");
         if (visible && !raf) raf = requestAnimationFrame(loop);
       },
       { threshold: 0.25 },

@@ -456,3 +456,11 @@ html { scroll-behavior: smooth; }
 @keyframes rpmPick { 0%, 15% { opacity: 0; } 18%, 84% { opacity: 1; } 88%, 100% { opacity: 0; } }
 @keyframes rpmLine { 0%, 18% { stroke-dashoffset: 1; } 28%, 84% { stroke-dashoffset: 0; } 88%, 100% { stroke-dashoffset: 1; } }
 @keyframes rpmCard { 0%, 24% { opacity: 0; transform: translateY(20px) scale(0.92); } 29%, 84% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: none; } }
+
+/* First time in view: routes draw themselves and the driver rows slide in */
+.rpm-map { transform-origin: 50% 50%; will-change: transform; }
+.rpm:not(.rpm-static) .rpm-map .rt, .rpm:not(.rpm-static) .rpm-map .rtg { stroke-dashoffset: 1; transition: stroke-dashoffset 2s cubic-bezier(0.65, 0, 0.35, 1); }
+.rpm.rpm-seen .rpm-map .rt, .rpm.rpm-seen .rpm-map .rtg { stroke-dashoffset: 0; }
+.rpm:not(.rpm-static) .rpm-row { opacity: 0; transform: translateX(-20px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.rpm.rpm-seen .rpm-row { opacity: 1; transform: none; }
+.rpm-row:nth-child(2) { transition-delay: 0.3s; } .rpm-row:nth-child(3) { transition-delay: 0.42s; } .rpm-row:nth-child(4) { transition-delay: 0.54s; } .rpm-row:nth-child(5) { transition-delay: 0.66s; } .rpm-row:nth-child(6) { transition-delay: 0.78s; }
